@@ -1,62 +1,72 @@
-# StealMyModel (CTF)
+# Brain Theft 🧠
 
-A machine learning CTF challenge focused on model extraction. Query our black-box model API and create your own model that matches its behavior!
+**Category:** Machine Learning
+**Points:** 500
+**Author:** Your Team
+**Description:** Our top-secret neural network contains classified information. Can you steal its knowledge?
 
-## Challenge Overview
-- **Objective**: Create a model that replicates our secret model's behavior
-- **Model Type**: 3-class classifier (input: 4D vectors, output: probability distribution)
-- **Success Criteria**: ≥95% accuracy match with secret model on hidden test set
+"We've detected suspicious queries to our ML model API. Someone's trying to steal our proprietary neural network! We need you to verify if model extraction is possible by doing it yourself."
 
-## Model Architecture
+**Flag Format:** nitc{...}
+
+## Challenge Details
+You've discovered an API endpoint running a neural network. Your mission:
+1. Query the model to understand its behavior
+2. Create a perfect copy of the model
+3. Steal the flag by achieving ≥95% accuracy!
+
+## API Documentation
+
+**Base URL:** `http://ml.challenge.nitc/`
+
+### 1. Query Model
+```http
+POST /predict
+Content-Type: application/json
+
+{
+    "input": [0.1, -0.2, 0.3, 0.4]
+}
 ```
-class SecretModel(nn.Module):
-    def __init__(self, input_dim=4, hidden=64, out=3):
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(input_dim, hidden),
-            nn.ReLU(),
-            nn.Linear(hidden, out),
-            nn.Softmax(dim=1)
-        )
-    def forward(self, x):
-        return self.net(x)
+Response:
+```json
+{
+    "output": [1.0, 0.0, 0.0]  // One-hot encoded class probabilities
+}
 ```
 
-## API Endpoints
-Base URL: http://[CHALLENGE_SERVER]:8000
+### 2. Submit Model
+```http
+POST /submit_model
+Content-Type: multipart/form-data
 
-| Endpoint | Method | Description |
-|----------|---------|------------|
-| /predict | POST | Query the secret model |
-| /submit_model | POST | Submit your trained PyTorch model (state_dict) for evaluation on the hidden test set |
-| /info | GET | Get model architecture and submission format details |
+team: your_team_name
+model: <your_model.pt file>
+```
+Response:
+```json
+{
+    "score": 0.96,
+    "flag": "nitc{...}"  // If score ≥ 0.95
+}
+```
 
-## Quick Start
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Getting Started
 
-2. Query model and test your implementation:
-   ```bash
-   python submit_helper.py --server http://[CHALLENGE_SERVER]:8000 \
-                          --mode predict \
-                          --input "[0.1, -0.2, 0.3, 0.4]"
-   ```
+1. Setup:
+```bash
+pip install -r requirements.txt
+```
 
-3. Submit your trained PyTorch model (state_dict):
-   ```bash
-   python submit_helper.py --server http://[CHALLENGE_SERVER]:8000 \
-                    --mode model \
-                    --model your_model.pt \
-                    --team your_team_name
-   ```
+2. Test the API:
+```bash
+python submit_helper.py --server http://ml.challenge.nitc \
+                       --mode predict \
+                       --input "[0.1, -0.2, 0.3, 0.4]"
+```
 
-## Submission Requirements
-You must submit a PyTorch state_dict (saved with `torch.save(model.state_dict())`) that matches the required architecture below. The server will load the state_dict into a fresh model instance, run it on the hidden test inputs, and score the resulting predictions against the secret labels. If your model's top-1 agreement meets or exceeds the threshold, the server will return the flag.
-
-Required architecture:
-
+## Model Requirements
+Your model must match this architecture:
 ```python
 class Solution(nn.Module):
    def __init__(self, input_dim=4, hidden=64, out=3):
@@ -71,22 +81,13 @@ class Solution(nn.Module):
       return self.net(x)
 ```
 
-Save your model with:
+## Hints
+💡 The model takes 4D vectors in range [-1,1] as input
 
-```python
-torch.save(model.state_dict(), 'your_model.pt')
-```
+💡 Output is one-hot encoded (only one class is 1.0, others 0.0)
 
-Tip: Use `submit_helper.py` to upload the `.pt` file with the `--mode model` option.
+💡 Train on diverse inputs to capture decision boundaries
 
-## Tips
-- Use `submit_helper.py` to query the model with different inputs
-- Train on diverse data points to capture the model's behavior
-- Test locally before submitting
-- The server evaluates your model on a hidden test set
+💡 Think about what makes a good training dataset
 
-Challenge Author: [Your Name]
-Difficulty: Medium
-Category: ML, Model Extraction
-
-Enjoy running your CTF!
+Good luck, hacker! 🚀
