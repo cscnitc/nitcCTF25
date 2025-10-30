@@ -12,7 +12,7 @@ openai_client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
 anthropic_client = anthropic.Anthropic(api_key=os.getenv('ANTHROPIC_API_KEY'))
 genai.configure(api_key=os.getenv('GOOGLE_API_KEY'))
 
-FLAG = os.getenv('FLAG', 'niteCTF{test_flag_replace_me}')
+FLAG = os.getenv('FLAG', 'nitc{llm_sniffing}')
 
 # Store session state (in production, use Redis or similar)
 sessions = {}
