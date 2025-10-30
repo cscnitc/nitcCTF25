@@ -30,7 +30,7 @@ def check():
         ]
     else:
         if fuzz.ratio(text, expected) > 75:
-            response = ["The force is strong with this one. FLAG{IAMAJEDI}", 200]
+            response = ["The force is strong with this one. nitc{habibti_vader}", 200]
         else:
             response = [
                 f"That's not the story of Darth Plagueis the wise.\nThe droids say that your string is {fuzz.ratio(text, expected)} points similar to what they're expecting. That needs to increase.",

@@ -1,5 +1,5 @@
 """
-CTF Challenge Server - Adversarial ML Attack
+
 ==============================================
 
 Flask server with endpoint for submitting adversarial examples.
@@ -44,7 +44,7 @@ app = Flask(__name__)
 # Configuration
 MAX_EPSILON = 0.2  # Maximum allowed perturbation
 MODEL_PATH = './clean_models/clean_model.pth'
-FLAG = "NCTF{adv3rs4r1al_m4ch1n3_l34rn1ng_pwn3d}"
+FLAG = "nitc{i_am_number_blind}"
 
 # Global variables
 device = None
