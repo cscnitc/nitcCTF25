@@ -5,4 +5,4 @@ You've been provided with an image from someone's memory. Through your investiga
 Using OSINT techniques, identify the specific location this person used to occasionally visit in 1998 and submit the coordinates of that place.
 ## Flag Format
 nitcctf{latitude,longitude}
-Use decimal format with 4 decimal places for coordinates
+Use decimal format with 3 decimal places for coordinates
