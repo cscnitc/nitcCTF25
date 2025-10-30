@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Cookie Monster</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, {{ user if user else "guest" }}</h1>
+        <p>Only the admin can see the flag!</p>
+        <form action="/login" method="POST">
+            <input type="text" name="username" placeholder="Username">
+            <button type="submit">Login</button>
+        </form>
+        
+    </div>
+</body>
+</html>
