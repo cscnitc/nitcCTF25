@@ -1,6 +1,6 @@
 # 🔥 Operation: Valocode
 
-> *“A whisper from the Range echoes through the comms...”*
+ *“A whisper from the Range echoes through the comms...”*
 
 The **Valorant servers at NITC Range** have been **infiltrated**.  
 Hidden deep within the **agent logs** lies a **secret protocol** that only **elite operatives** can decode.
