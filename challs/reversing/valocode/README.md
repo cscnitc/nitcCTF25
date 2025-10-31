@@ -1,11 +1,21 @@
-#H1🔥 Operation: Valocode
-“A whisper from the Range echoes through the comms...”
+# 🔥 Operation: Valocode
 
-The Valorant servers at NITC Range have been infiltrated. Hidden deep within the agent logs lies a secret protocol that only elite operatives can decode.
+> *“A whisper from the Range echoes through the comms...”*
 
-Your mission: reconstruct the final access key and uncover the FLAG.
+The **Valorant servers at NITC Range** have been **infiltrated**.  
+Hidden deep within the **agent logs** lies a **secret protocol** that only **elite operatives** can decode.
 
-Run the binary and listen carefully to the comms — they react when spoken to in the right way.  
-If you can decode the enemy’s patterns, you might just clutch the round. Just do it!!
+---
 
-Flag format: NITC{...}
+🎯 **Your Mission:**  
+Reconstruct the **final access key** and **uncover the FLAG.**
+
+Run the **binary** and listen carefully to the **comms** —  
+they react when spoken to in the right way.  
+If you can decode the enemy’s patterns,  
+you might just **clutch the round.**  
+**Just do it!!**
+
+---
+
+🚩 **Flag Format:**  NITC{...}
