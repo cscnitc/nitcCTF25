@@ -7,7 +7,7 @@ Hidden deep within the **agent logs** lies a **secret protocol** that only **eli
 
 ---
 
-🎯 **Your Mission:**  
+**Your Mission:**  
 Reconstruct the **final access key** and **uncover the FLAG.**
 
 Run the **binary** and listen carefully to the **comms** —  
