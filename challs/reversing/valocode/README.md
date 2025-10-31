@@ -5,8 +5,6 @@
 The **Valorant servers at NITC Range** have been **infiltrated**.  
 Hidden deep within the **agent logs** lies a **secret protocol** that only **elite operatives** can decode.
 
----
-
 **Your Mission:**  
 Reconstruct the **final access key** and **uncover the FLAG.**
 
@@ -16,6 +14,5 @@ If you can decode the enemy’s patterns,
 you might just **clutch the round.**  
 **Just do it!!**
 
----
 
 🚩 **Flag Format:**  NITC{...}
