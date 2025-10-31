@@ -25,4 +25,4 @@ You may find the flag directly — if you dare to look.
 ### 🎯 Goal
 Reverse the binary, find how it verifies the password, and retrieve the flag hidden within.
 
-Flag format:  FLAG{..}
+Flag format:  nitc{..}
