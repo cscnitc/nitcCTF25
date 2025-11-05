@@ -1,0 +1,12 @@
+name: xyzJAIL
+services:
+  fangelse:
+    build:
+      context: .
+    ports:
+      - "1024:1024"
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    restart: unless-stopped
